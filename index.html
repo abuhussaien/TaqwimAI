@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التقويم والقياس - تحليل النتائج الرقمية</title>
+    <link rel="stylesheet" href="assets/css/style-rtl.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/images/logo-moe.svg" alt="شعار وزارة التعليم" class="logo">
+            </div>
+            <div class="header-text">
+                <h1>المملكة العربية السعودية</h1>
+                <h2>وزارة التعليم – إدارة تعليم جدة</h2>
+                <h2>مدرسة معن بن عدي الابتدائية</h2>
+                <p class="platform-title">منصة التقويم والقياس – تحليل النتائج الرقمية</p>
+                <p class="designer">إعداد وتصميم: الأستاذ / محمد حسين جابر القحطاني</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html" class="active">الرئيسية</a></li>
+            <li><a href="dashboard.html">لوحة التحكم</a></li>
+            <li><a href="competencies-input.html">إدخال الكفاءات</a></li>
+            <li><a href="analysis.html">تحليل النتائج</a></li>
+            <li><a href="reports.html">التقارير</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="welcome-section">
+            <h2>مرحباً بكم في منصة التقويم والقياس</h2>
+            <p>منصة تعليمية شاملة لتحليل نتائج طلاب المرحلة الابتدائية في مواد القرآن الكريم والدراسات الإسلامية</p>
+        </section>
+
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>القرآن الكريم</h3>
+                <p>تقييم مهارات الحفظ والتلاوة والتجويد والفهم</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🕌</div>
+                <h3>التوحيد</h3>
+                <p>تقييم المفاهيم العقدية والأدلة الشرعية</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>الحديث</h3>
+                <p>تقييم حفظ الأحاديث وفهم معانيها</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>الفقه</h3>
+                <p>تقييم الأحكام الفقهية والعبادات</p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <h2>إحصائيات سريعة</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="students-count">0</span>
+                    <span class="stat-label">عدد الطلاب</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="evaluated-count">0</span>
+                    <span class="stat-label">تم تقييمهم</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="avg-score">0%</span>
+                    <span class="stat-label">المتوسط العام</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="excellent-count">0</span>
+                    <span class="stat-label">طلاب متفوقون</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <h2>إجراءات سريعة</h2>
+            <div class="actions-grid">
+                <a href="competencies-input.html" class="action-btn primary">
+                    <span class="btn-icon">➕</span>
+                    إضافة طالب جديد
+                </a>
+                <a href="analysis.html" class="action-btn secondary">
+                    <span class="btn-icon">📊</span>
+                    عرض التحليلات
+                </a>
+                <a href="reports.html" class="action-btn success">
+                    <span class="btn-icon">📥</span>
+                    تصدير التقارير
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>منصة التقويم والقياس - تحليل النتائج الرقمية © 2024</p>
+        <p>مدرسة معن بن عدي الابتدائية - إدارة تعليم جدة</p>
+    </footer>
+
+    <script src="js/core/rtl-config.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/modules/student-manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدخال الكفاءات - منصة التقويم والقياس</title>
+    <link rel="stylesheet" href="assets/css/style-rtl.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/images/logo-moe.svg" alt="شعار وزارة التعليم" class="logo">
+            </div>
+            <div class="header-text">
+                <h1>المملكة العربية السعودية</h1>
+                <h2>وزارة التعليم – إدارة تعليم جدة</h2>
+                <h2>مدرسة معن بن عدي الابتدائية</h2>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="dashboard.html">لوحة التحكم</a></li>
+            <li><a href="competencies-input.html" class="active">إدخال الكفاءات</a></li>
+            <li><a href="analysis.html">تحليل النتائج</a></li>
+            <li><a href="reports.html">التقارير</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 class="page-title">إدخال الكفاءات – الدراسات الإسلامية</h2>
+
+        <section class="selection-section">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="student-select">اختر الطالب</label>
+                    <select id="student-select">
+                        <option value="">-- اختر الطالب --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subject-select">اختر المادة</label>
+                    <select id="subject-select">
+                        <option value="">-- اختر المادة --</option>
+                        <option value="quran">📚 القرآن الكريم</option>
+                        <option value="tawheed">🕌 التوحيد</option>
+                        <option value="hadith">📖 الحديث</option>
+                        <option value="fiqh">⚖️ الفقه</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="competencies-section" id="competencies-container">
+            <div class="no-selection-message">
+                <p>يرجى اختيار الطالب والمادة لعرض الكفاءات</p>
+            </div>
+        </section>
+
+        <section class="actions-section">
+            <button class="btn primary" id="save-competencies-btn" disabled>💾 حفظ الكفاءات</button>
+            <button class="btn secondary" id="reset-btn">🔄 إعادة تعيين</button>
+        </section>
+
+        <section class="progress-section" id="progress-container" style="display: none;">
+            <h3>نسب إتقان الكفاءات</h3>
+            <div id="progress-bars"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>منصة التقويم والقياس - تحليل النتائج الرقمية © 2024</p>
+    </footer>
+
+    <script src="js/core/rtl-config.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/modules/student-manager.js"></script>
+    <script src="js/modules/competency-input-controller.js"></script>
+</body>
+</html>

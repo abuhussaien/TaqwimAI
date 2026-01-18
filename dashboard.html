@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - منصة التقويم والقياس</title>
+    <link rel="stylesheet" href="assets/css/style-rtl.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/images/logo-moe.svg" alt="شعار وزارة التعليم" class="logo">
+            </div>
+            <div class="header-text">
+                <h1>المملكة العربية السعودية</h1>
+                <h2>وزارة التعليم – إدارة تعليم جدة</h2>
+                <h2>مدرسة معن بن عدي الابتدائية</h2>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="dashboard.html" class="active">لوحة التحكم</a></li>
+            <li><a href="competencies-input.html">إدخال الكفاءات</a></li>
+            <li><a href="analysis.html">تحليل النتائج</a></li>
+            <li><a href="reports.html">التقارير</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 class="page-title">لوحة تحكم المعلم</h2>
+
+        <section class="context-section">
+            <h3>السياق الدراسي</h3>
+            <div class="context-form">
+                <div class="form-group">
+                    <label for="academic-year">السنة الدراسية</label>
+                    <select id="academic-year">
+                        <option value="1446">1446هـ</option>
+                        <option value="1447">1447هـ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="period">الفترة</label>
+                    <select id="period">
+                        <option value="الفترة الأولى">الفترة الأولى</option>
+                        <option value="الفترة الثانية">الفترة الثانية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="grade-level">الصف</label>
+                    <select id="grade-level">
+                        <option value="1">الصف الأول</option>
+                        <option value="2">الصف الثاني</option>
+                        <option value="3">الصف الثالث</option>
+                        <option value="4">الصف الرابع</option>
+                        <option value="5">الصف الخامس</option>
+                        <option value="6">الصف السادس</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="class-number">الفصل</label>
+                    <select id="class-number">
+                        <option value="1">الفصل 1</option>
+                        <option value="2">الفصل 2</option>
+                        <option value="3">الفصل 3</option>
+                        <option value="4">الفصل 4</option>
+                        <option value="5">الفصل 5</option>
+                        <option value="6">الفصل 6</option>
+                        <option value="7">الفصل 7</option>
+                        <option value="8">الفصل 8</option>
+                        <option value="9">الفصل 9</option>
+                        <option value="10">الفصل 10</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="students-section">
+            <h3>إدارة الطلاب</h3>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="add-single">إضافة طالب</button>
+                <button class="tab-btn" data-tab="add-bulk">إضافة متعددين</button>
+                <button class="tab-btn" data-tab="upload-file">رفع ملف</button>
+                <button class="tab-btn" data-tab="students-list">قائمة الطلاب</button>
+            </div>
+
+            <div class="tab-content active" id="add-single">
+                <div class="form-group">
+                    <label for="student-name">اسم الطالب الكامل</label>
+                    <input type="text" id="student-name" placeholder="أدخل اسم الطالب">
+                </div>
+                <button class="btn primary" id="add-student-btn">➕ إضافة الطالب</button>
+            </div>
+
+            <div class="tab-content" id="add-bulk">
+                <div class="form-group">
+                    <label for="bulk-students">أسماء الطلاب (كل سطر اسم طالب)</label>
+                    <textarea id="bulk-students" rows="8" placeholder="أحمد محمد علي&#10;خالد عبدالله سعيد&#10;عمر فهد ناصر"></textarea>
+                </div>
+                <button class="btn primary" id="add-bulk-btn">👥 إضافة جميع الطلاب</button>
+            </div>
+
+            <div class="tab-content" id="upload-file">
+                <div class="file-upload">
+                    <input type="file" id="file-input" accept=".xlsx,.xls,.csv">
+                    <label for="file-input" class="file-label">
+                        <span class="upload-icon">📤</span>
+                        <span>اختر ملف Excel أو CSV</span>
+                    </label>
+                </div>
+                <p class="info-text">يجب أن يحتوي الملف على عمود: اسم الطالب</p>
+            </div>
+
+            <div class="tab-content" id="students-list">
+                <div class="table-container">
+                    <table id="students-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الطالب</th>
+                                <th>الصف</th>
+                                <th>الفصل</th>
+                                <th>تاريخ الإضافة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <button class="btn danger" id="clear-all-btn">🗑️ حذف جميع الطلاب</button>
+            </div>
+        </section>
+
+        <section class="alerts-section">
+            <h3>التنبيهات والإشعارات</h3>
+            <div id="alerts-container"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>منصة التقويم والقياس - تحليل النتائج الرقمية © 2024</p>
+    </footer>
+
+    <script src="js/core/rtl-config.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/modules/student-manager.js"></script>
+</body>
+</html>

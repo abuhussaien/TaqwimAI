@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>شهادة تقدير</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .certificate {
+            width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #fffdf5, #fff);
+            border: 8px double #D4AF37;
+            padding: 50px;
+            position: relative;
+        }
+        
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid #D4AF37;
+            pointer-events: none;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+        
+        .header h1 {
+            color: #0A2E5C;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .header h2 {
+            color: #1a5276;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .title {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .title h1 {
+            font-size: 2.5rem;
+            color: #D4AF37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .body {
+            text-align: center;
+            font-size: 1.4rem;
+            line-height: 2.5;
+            margin: 30px 0;
+        }
+        
+        .student-name {
+            font-size: 2rem;
+            color: #0A2E5C;
+            font-weight: bold;
+            border-bottom: 3px solid #D4AF37;
+            display: inline-block;
+            padding: 0 30px;
+            margin: 10px 0;
+        }
+        
+        .reason {
+            color: #1a5276;
+            font-size: 1.2rem;
+        }
+        
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 30px;
+        }
+        
+        .signature {
+            text-align: center;
+            width: 200px;
+        }
+        
+        .signature-line {
+            border-top: 2px solid #0A2E5C;
+            padding-top: 10px;
+            margin-top: 40px;
+        }
+        
+        .date {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+        
+        .decorative {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.1;
+            color: #D4AF37;
+        }
+        
+        .decorative.top-right {
+            top: 40px;
+            right: 40px;
+        }
+        
+        .decorative.bottom-left {
+            bottom: 40px;
+            left: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="certificate">
+        <div class="decorative top-right">🏆</div>
+        <div class="decorative bottom-left">⭐</div>
+        
+        <div class="header">
+            <img src="../assets/images/logo-moe.svg" alt="شعار وزارة التعليم">
+            <h1>المملكة العربية السعودية</h1>
+            <h2>وزارة التعليم – إدارة تعليم جدة</h2>
+            <h2>مدرسة معن بن عدي الابتدائية</h2>
+        </div>
+        
+        <div class="title">
+            <h1>شهادة تقدير</h1>
+        </div>
+        
+        <div class="body">
+            <p>تشهد إدارة المدرسة بأن الطالب</p>
+            <p class="student-name">{{STUDENT_NAME}}</p>
+            <p>قد حقق</p>
+            <p class="reason">{{ACHIEVEMENT_REASON}}</p>
+            <p>في مادة {{SUBJECT}} للعام الدراسي {{YEAR}}هـ</p>
+        </div>
+        
+        <div class="footer">
+            <div class="signature">
+                <div class="signature-line">معلم المادة</div>
+            </div>
+            <div class="signature">
+                <div class="signature-line">قائد المدرسة</div>
+            </div>
+        </div>
+        
+        <div class="date">
+            التاريخ: {{DATE}}
+        </div>
+    </div>
+</body>
+</html>

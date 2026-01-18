@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير - منصة التقويم والقياس</title>
+    <link rel="stylesheet" href="assets/css/style-rtl.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/images/logo-moe.svg" alt="شعار وزارة التعليم" class="logo">
+            </div>
+            <div class="header-text">
+                <h1>المملكة العربية السعودية</h1>
+                <h2>وزارة التعليم – إدارة تعليم جدة</h2>
+                <h2>مدرسة معن بن عدي الابتدائية</h2>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="dashboard.html">لوحة التحكم</a></li>
+            <li><a href="competencies-input.html">إدخال الكفاءات</a></li>
+            <li><a href="analysis.html">تحليل النتائج</a></li>
+            <li><a href="reports.html" class="active">التقارير</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 class="page-title">التصدير والمشاركة</h2>
+
+        <section class="export-section">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="export-data">تصدير البيانات</button>
+                <button class="tab-btn" data-tab="export-reports">تصدير التقارير</button>
+                <button class="tab-btn" data-tab="certificates">الشهادات التكريمية</button>
+                <button class="tab-btn" data-tab="share">مشاركة</button>
+            </div>
+        </section>
+
+        <section class="tab-content active" id="export-data">
+            <h3>تصدير بيانات الطلاب والدرجات</h3>
+            <div class="export-options">
+                <button class="btn primary export-btn" id="export-excel">
+                    <span class="btn-icon">📊</span>
+                    تحميل Excel
+                </button>
+                <button class="btn secondary export-btn" id="export-csv">
+                    <span class="btn-icon">📄</span>
+                    تحميل CSV
+                </button>
+            </div>
+        </section>
+
+        <section class="tab-content" id="export-reports">
+            <h3>تصدير التقارير</h3>
+            <div class="report-types">
+                <div class="report-card">
+                    <h4>📋 تقرير الفروق الفردية</h4>
+                    <p>تقرير شامل يوضح نقاط القوة والضعف لكل طالب</p>
+                    <button class="btn primary" id="export-gap-report">تصدير PDF</button>
+                </div>
+                <div class="report-card">
+                    <h4>📊 تقرير الأداء العام</h4>
+                    <p>ملخص أداء الفصل بالكامل مع الإحصائيات</p>
+                    <button class="btn primary" id="export-performance-report">تصدير PDF</button>
+                </div>
+                <div class="report-card">
+                    <h4>🎯 تقرير أنماط التعلم</h4>
+                    <p>تصنيف الطلاب حسب مستوياتهم مع التوصيات</p>
+                    <button class="btn primary" id="export-patterns-report">تصدير PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="certificates">
+            <h3>الشهادات التكريمية</h3>
+            <div class="certificates-section">
+                <div class="form-group">
+                    <label for="certificate-type">نوع الشهادة</label>
+                    <select id="certificate-type">
+                        <option value="excellence">شهادة تفوق</option>
+                        <option value="improvement">شهادة تحسن ملحوظ</option>
+                        <option value="participation">شهادة مشاركة فعالة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="certificate-student">اختر الطالب</label>
+                    <select id="certificate-student">
+                        <option value="">-- اختر الطالب --</option>
+                    </select>
+                </div>
+                <button class="btn success" id="generate-certificate">🏆 إنشاء الشهادة</button>
+            </div>
+            <div id="certificate-preview"></div>
+        </section>
+
+        <section class="tab-content" id="share">
+            <h3>مشاركة التقارير</h3>
+            <div class="share-options">
+                <button class="btn whatsapp" id="share-whatsapp">
+                    <span class="btn-icon">💬</span>
+                    مشاركة عبر واتساب
+                </button>
+                <button class="btn email" id="share-email">
+                    <span class="btn-icon">📧</span>
+                    إرسال بالبريد الإلكتروني
+                </button>
+                <button class="btn link" id="copy-link">
+                    <span class="btn-icon">🔗</span>
+                    نسخ الرابط
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>منصة التقويم والقياس - تحليل النتائج الرقمية © 2024</p>
+    </footer>
+
+    <script src="lib/external/xlsx.full.min.js"></script>
+    <script src="lib/external/jspdf.umd.min.js"></script>
+    <script src="js/core/rtl-config.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/exporters/pdf-exporter.js"></script>
+    <script src="js/exporters/excel-exporter.js"></script>
+    <script src="js/exporters/whatsapp-share.js"></script>
+</body>
+</html>

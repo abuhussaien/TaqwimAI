@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل النتائج - منصة التقويم والقياس</title>
+    <link rel="stylesheet" href="assets/css/style-rtl.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="assets/images/logo-moe.svg" alt="شعار وزارة التعليم" class="logo">
+            </div>
+            <div class="header-text">
+                <h1>المملكة العربية السعودية</h1>
+                <h2>وزارة التعليم – إدارة تعليم جدة</h2>
+                <h2>مدرسة معن بن عدي الابتدائية</h2>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="dashboard.html">لوحة التحكم</a></li>
+            <li><a href="competencies-input.html">إدخال الكفاءات</a></li>
+            <li><a href="analysis.html" class="active">تحليل النتائج</a></li>
+            <li><a href="reports.html">التقارير</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 class="page-title">تحليل النتائج والتحليلات المتقدمة</h2>
+
+        <section class="analysis-tabs">
+            <div class="tabs" id="analysis-tabs">
+                <button class="tab-btn active" data-tab="descriptive">التحليل الوصفي</button>
+                <button class="tab-btn" data-tab="diagnostic">التحليل التشخيصي</button>
+                <button class="tab-btn" data-tab="predictive">التحليل التنبؤي</button>
+                <button class="tab-btn" data-tab="comparative">التحليل المقارن</button>
+                <button class="tab-btn" data-tab="competency">تحليل الكفاءات</button>
+                <button class="tab-btn" data-tab="feedback">التغذية الراجعة</button>
+                <button class="tab-btn" data-tab="kpis">مؤشرات الأداء</button>
+            </div>
+        </section>
+
+        <section class="tab-content active" id="descriptive">
+            <h3>التحليل الوصفي (Descriptive Analysis)</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="desc-mean">0</span>
+                    <span class="stat-label">المتوسط</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="desc-median">0</span>
+                    <span class="stat-label">الوسيط</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="desc-std">0</span>
+                    <span class="stat-label">الانحراف المعياري</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="desc-range">0</span>
+                    <span class="stat-label">أعلى/أدنى</span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="levels-chart"></canvas>
+            </div>
+        </section>
+
+        <section class="tab-content" id="diagnostic">
+            <h3>التحليل التشخيصي (Diagnostic Analysis)</h3>
+            <div class="two-columns">
+                <div class="column">
+                    <h4>⚠️ مهارات تحتاج دعم</h4>
+                    <div id="weak-skills"></div>
+                </div>
+                <div class="column">
+                    <h4>⭐ مهارات متميزة</h4>
+                    <div id="strong-skills"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="predictive">
+            <h3>التحليل التنبؤي (Predictive Insights)</h3>
+            <div class="info-box">
+                <p>📌 هذا التحليل يعتمد على الأداء الحالي للتنبؤ بالنتائج المستقبلية</p>
+            </div>
+            <div class="table-container">
+                <table id="predictions-table">
+                    <thead>
+                        <tr>
+                            <th>الطالب</th>
+                            <th>المعدل الحالي</th>
+                            <th>التوقع النهائي</th>
+                            <th>مستوى الخطر</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id="at-risk-alerts"></div>
+        </section>
+
+        <section class="tab-content" id="comparative">
+            <h3>التحليل المقارن (Comparative Analysis)</h3>
+            <div class="chart-container">
+                <canvas id="subjects-comparison-chart"></canvas>
+            </div>
+            <div id="comparison-insights"></div>
+        </section>
+
+        <section class="tab-content" id="competency">
+            <h3>تحليل الكفاءات (Competency-Based Analysis)</h3>
+            <div id="competency-analysis"></div>
+        </section>
+
+        <section class="tab-content" id="feedback">
+            <h3>التغذية الراجعة التكوينية</h3>
+            <div class="two-columns">
+                <div class="column">
+                    <h4>📋 ملاحظات تربوية للمعلم</h4>
+                    <div id="teacher-notes"></div>
+                </div>
+                <div class="column">
+                    <h4>⭐ رسائل تشجيعية للطلاب المتفوقين</h4>
+                    <div id="encouragement-messages"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="kpis">
+            <h3>مؤشرات الأداء التعليمي (Educational KPIs)</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="mastery-rate">0%</span>
+                    <span class="stat-label">نسبة إتقان المهارات</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completion-rate">0%</span>
+                    <span class="stat-label">نسبة إكمال التقييم</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="excellent-students">0</span>
+                    <span class="stat-label">عدد المتفوقين</span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="kpi-chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>منصة التقويم والقياس - تحليل النتائج الرقمية © 2024</p>
+    </footer>
+
+    <script src="js/core/rtl-config.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/modules/student-manager.js"></script>
+    <script src="js/modules/gap-report-generator.js"></script>
+    <script src="js/modules/smart-comparison.js"></script>
+    <script src="js/modules/teacher-assistant.js"></script>
+    <script src="js/modules/analysis-controller.js"></script>
+</body>
+</html>
